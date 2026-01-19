@@ -1,0 +1,20 @@
+<div class="filter-section">
+  <div class="filter-items">
+    <div
+      class="filter-box"
+      *ngFor="let filter of filters"
+      [class.has-dropdown]="filter.type === 'dropdown'"
+      [class.has-calendar]="filter.type === 'calendar'"
+    >
+      <fieldset>
+        <legend>{{ filter.label }}</legend>
+        <input type="text" [value]="filter.value" />
+      </fieldset>
+    </div>
+  </div>
+
+  <div class="filter-actions">
+    <button class="reset-btn" (click)="resetFilters()">🔄 Reset Filter</button>
+    <button class="load-btn" (click)="loadData()">Load Data</button>
+  </div>
+</div>
